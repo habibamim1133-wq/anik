@@ -1,0 +1,6 @@
+{
+  "name": "V-Taper Project",
+  "description": "Anime-inspired home bodyweight workout RPG for building a lean, aesthetic V-Taper physique with evolving character stages, Bangladesh-friendly nutrition, cloud sync, and an AI Fitness Coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

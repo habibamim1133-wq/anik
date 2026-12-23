@@ -1,0 +1,188 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user's V-Taper profile, RPG rank/level stats, nutrition targets, and preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document owner." },
+        "displayName": { "type": "string", "description": "Hunter display name." },
+        "age": { "type": "integer", "description": "User age in years." },
+        "heightCm": { "type": "number", "description": "User height in centimeters." },
+        "currentWeightKg": { "type": "number", "description": "Latest body weight in kilograms." },
+        "targetWeightKg": { "type": "number", "description": "Target body weight in kilograms." },
+        "experienceLevel": { "type": "string", "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"] },
+        "dietPreference": { "type": "string", "enum": ["STANDARD", "HIGH_PROTEIN", "VEG_EGG"] },
+        "budgetTier": { "type": "string", "enum": ["ULTRA_BUDGET", "BALANCED", "HIGH_PROTEIN"] },
+        "unitSystem": { "type": "string", "enum": ["METRIC", "IMPERIAL"] },
+        "dailyCaloriesTarget": { "type": "integer" },
+        "dailyProteinG": { "type": "integer" },
+        "dailyCarbsG": { "type": "integer" },
+        "dailyFatG": { "type": "integer" },
+        "dailyWaterMl": { "type": "integer" },
+        "restTimerSeconds": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "rank": { "type": "string", "enum": ["E", "D", "C", "B", "A", "S", "SS"] },
+        "streakDays": { "type": "integer" },
+        "totalWorkouts": { "type": "integer" },
+        "totalReps": { "type": "integer" },
+        "chestScore": { "type": "integer" },
+        "shouldersScore": { "type": "integer" },
+        "backScore": { "type": "integer" },
+        "armsScore": { "type": "integer" },
+        "absScore": { "type": "integer" },
+        "legsScore": { "type": "integer" },
+        "bonusStatStrength": { "type": "integer" },
+        "bonusStatEndurance": { "type": "integer" },
+        "bonusStatAesthetics": { "type": "integer" },
+        "bonusStatDiscipline": { "type": "integer" },
+        "availableStatPoints": { "type": "integer" },
+        "onboardingDone": { "type": "boolean" },
+        "hapticsEnabled": { "type": "boolean" },
+        "soundEnabled": { "type": "boolean" },
+        "lastWorkoutDateKey": { "type": "string" },
+        "scheduleCsv": { "type": "string" },
+        "unlockedAchievementsCsv": { "type": "string" },
+        "claimedMissionsCsv": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "xp", "level", "rank", "onboardingDone", "createdAt", "updatedAt"]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "Completed home workout session with muscle-group rep totals and XP earned.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "programDayTitle": { "type": "string" },
+        "categorySummary": { "type": "string" },
+        "durationSeconds": { "type": "integer" },
+        "totalSets": { "type": "integer" },
+        "totalReps": { "type": "integer" },
+        "caloriesBurned": { "type": "integer" },
+        "xpEarned": { "type": "integer" },
+        "chestReps": { "type": "integer" },
+        "shouldersReps": { "type": "integer" },
+        "backReps": { "type": "integer" },
+        "armsReps": { "type": "integer" },
+        "absReps": { "type": "integer" },
+        "legsReps": { "type": "integer" },
+        "exerciseSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "programDayTitle", "durationSeconds", "totalSets", "totalReps", "xpEarned", "createdAt"]
+    },
+    "MealLog": {
+      "title": "MealLog",
+      "description": "Logged nutrition meal entry with macros and optional BDT cost.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "mealSlot": { "type": "string", "enum": ["BREAKFAST", "LUNCH", "SNACK", "DINNER"] },
+        "foodName": { "type": "string" },
+        "servingLabel": { "type": "string" },
+        "servings": { "type": "number" },
+        "calories": { "type": "integer" },
+        "proteinG": { "type": "integer" },
+        "carbsG": { "type": "integer" },
+        "fatG": { "type": "integer" },
+        "costBdt": { "type": "integer" },
+        "tag": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "mealSlot", "foodName", "calories", "proteinG", "carbsG", "fatG", "createdAt"]
+    },
+    "WaterLog": {
+      "title": "WaterLog",
+      "description": "Daily hydration intake keyed by ISO date.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "totalMl": { "type": "integer" },
+        "glasses": { "type": "integer" },
+        "targetMl": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "totalMl", "glasses", "targetMl", "createdAt", "updatedAt"]
+    },
+    "BodyMetric": {
+      "title": "BodyMetric",
+      "description": "Saved weight and body circumference measurements with V-Taper ratio.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "weightKg": { "type": "number" },
+        "shouldersCm": { "type": "number" },
+        "chestCm": { "type": "number" },
+        "waistCm": { "type": "number" },
+        "armsCm": { "type": "number" },
+        "thighsCm": { "type": "number" },
+        "vTaperRatio": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "weightKg", "createdAt"]
+    },
+    "XpEntry": {
+      "title": "XpEntry",
+      "description": "Ledger entry tracking legitimate XP awards.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "source": { "type": "string" },
+        "amount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "source", "amount", "createdAt"]
+    },
+    "CoachMessage": {
+      "title": "CoachMessage",
+      "description": "AI Fitness Coach chat history turn.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user's profile and RPG progression state."
+    },
+    "/users/{userId}/workoutLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "Completed workout sessions."
+    },
+    "/users/{userId}/mealLogs/{mealId}": {
+      "schema": { "$ref": "#/entities/MealLog" },
+      "description": "Logged daily meals."
+    },
+    "/users/{userId}/waterLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/WaterLog" },
+      "description": "Daily hydration logs keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/bodyMetrics/{metricId}": {
+      "schema": { "$ref": "#/entities/BodyMetric" },
+      "description": "Weight and tape measurement snapshots."
+    },
+    "/users/{userId}/xpLedger/{entryId}": {
+      "schema": { "$ref": "#/entities/XpEntry" },
+      "description": "XP earning ledger."
+    },
+    "/users/{userId}/coachMessages/{msgId}": {
+      "schema": { "$ref": "#/entities/CoachMessage" },
+      "description": "Saved AI Fitness Coach messages."
+    }
+  }
+}
